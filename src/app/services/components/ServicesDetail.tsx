@@ -75,7 +75,7 @@ const services = [
 export default function ServicesDetail() {
   return (
     <section className="py-24 bg-background">
-      <div className="max-w-6xl mx-auto px-6 space-y-32">
+      <div className="w-full px-6 md:px-12 lg:px-20 space-y-32">
         {services.map((service, index) =>
         <div
           key={service.id}

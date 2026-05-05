@@ -19,7 +19,7 @@ export default function ServicesHero() {
         <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
       </div>
 
-      <div className="relative z-10 max-w-6xl mx-auto px-6 w-full">
+      <div className="relative z-10 w-full px-6 md:px-12 lg:px-20">
         <div className="max-w-2xl">
           <div
             data-aos="fade-down"

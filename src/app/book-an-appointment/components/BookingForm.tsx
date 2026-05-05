@@ -74,7 +74,7 @@ export default function BookingForm() {
   if (submitted) {
     return (
       <section className="py-24 bg-background">
-        <div className="max-w-2xl mx-auto px-6 text-center">
+        <div className="w-full px-6 md:px-12 lg:px-20 text-center">
           <div
             data-aos="zoom-in"
             data-aos-duration="900"
@@ -116,7 +116,7 @@ export default function BookingForm() {
 
   return (
     <section className="py-24 bg-background">
-      <div className="max-w-3xl mx-auto px-6">
+      <div className="w-full px-6 md:px-12 lg:px-20">
         <div className="text-center mb-14">
           <p
             data-aos="fade-down"

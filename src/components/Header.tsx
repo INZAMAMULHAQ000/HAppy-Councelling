@@ -41,7 +41,7 @@ export default function Header() {
             : 'bg-transparent py-5'
         }`}
       >
-        <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
+        <div className="w-full px-6 flex items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group">
             <AppLogo
@@ -108,43 +108,59 @@ export default function Header() {
         </div>
       </header>
       {/* Mobile Menu Overlay */}
-      {menuOpen && (
-        <div
-          className="fixed inset-0 z-40 bg-background/95 backdrop-blur-md flex flex-col"
-          onClick={() => setMenuOpen(false)}
-        >
-          <div className="flex-1 flex flex-col items-center justify-center gap-8 px-8" onClick={(e) => e?.stopPropagation()}>
-            <div className="flex items-center gap-3 mb-4">
-              <AppLogo size={40} />
-              <span className="font-display text-xl font-semibold text-foreground">
-                Happy Counselling
-              </span>
-            </div>
-            <nav className="flex flex-col items-center gap-6 w-full">
-              {navLinks?.map((link) => (
-                <Link
-                  key={link?.href}
-                  href={link?.href}
-                  onClick={() => setMenuOpen(false)}
-                  className={`text-lg font-medium transition-colors duration-300 py-2 w-full text-center rounded-2xl ${
-                    pathname === link?.href
-                      ? 'text-primary bg-primary/10' :'text-foreground hover:text-primary hover:bg-primary/5'
-                  }`}
-                >
-                  {link?.label}
-                </Link>
-              ))}
-            </nav>
-            <Link
-              href="/book-an-appointment"
-              onClick={() => setMenuOpen(false)}
-              className="w-full max-w-xs inline-flex items-center justify-center px-8 py-4 text-sm font-semibold text-white bg-primary rounded-full transition-all duration-400 hover:bg-primary/90 mt-4"
-            >
-              Book a Session
-            </Link>
+      <div
+        className={`fixed inset-0 z-[60] flex flex-col transition-all duration-300 md:hidden ${
+          menuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        }`}
+        style={{ backgroundColor: 'var(--background)' }}
+        onClick={() => setMenuOpen(false)}
+      >
+        {/* Top bar inside overlay */}
+        <div className="flex items-center justify-between px-6 py-4 border-b border-border/30">
+          <div className="flex items-center gap-3">
+            <AppLogo size={36} />
+            <span className="font-display text-lg font-semibold text-foreground">
+              Happy Counselling
+            </span>
           </div>
+          <button
+            className="p-2 rounded-xl"
+            onClick={() => setMenuOpen(false)}
+            aria-label="Close menu"
+          >
+            <Icon name="XMarkIcon" size={24} className="text-foreground" />
+          </button>
         </div>
-      )}
+
+        <div
+          className="flex-1 flex flex-col items-center justify-center gap-6 px-8"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <nav className="flex flex-col items-center gap-4 w-full">
+            {navLinks?.map((link) => (
+              <Link
+                key={link?.href}
+                href={link?.href}
+                onClick={() => setMenuOpen(false)}
+                className={`text-xl font-medium transition-colors duration-300 py-3 w-full text-center rounded-2xl ${
+                  pathname === link?.href
+                    ? 'text-primary bg-primary/10'
+                    : 'text-foreground hover:text-primary hover:bg-primary/5'
+                }`}
+              >
+                {link?.label}
+              </Link>
+            ))}
+          </nav>
+          <Link
+            href="/book-an-appointment"
+            onClick={() => setMenuOpen(false)}
+            className="w-full max-w-xs inline-flex items-center justify-center px-8 py-4 text-sm font-semibold text-white bg-primary rounded-full transition-all duration-400 hover:bg-primary/90 mt-4"
+          >
+            Book a Session
+          </Link>
+        </div>
+      </div>
     </>
   );
 }

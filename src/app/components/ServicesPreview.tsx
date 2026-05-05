@@ -45,7 +45,7 @@ const services = [
 export default function ServicesPreview() {
   return (
     <section className="py-24 bg-background">
-      <div className="max-w-6xl mx-auto px-6">
+      <div className="w-full px-6 md:px-12 lg:px-20">
         {/* Section Header */}
         <div className="max-w-xl mx-auto text-center mb-20">
           <p

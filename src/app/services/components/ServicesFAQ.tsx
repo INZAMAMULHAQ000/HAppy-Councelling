@@ -36,7 +36,7 @@ export default function ServicesFAQ() {
 
   return (
     <section className="py-24 bg-secondary">
-      <div className="max-w-3xl mx-auto px-6">
+      <div className="w-full px-6 md:px-12 lg:px-20">
         <div className="text-center mb-14">
           <p
             data-aos="fade-down"

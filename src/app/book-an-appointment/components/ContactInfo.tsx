@@ -32,7 +32,7 @@ const contactItems = [
 export default function ContactInfo() {
   return (
     <section className="py-20 bg-secondary">
-      <div className="max-w-6xl mx-auto px-6">
+      <div className="w-full px-6 md:px-12 lg:px-20">
         <div className="text-center mb-12">
           <p
             data-aos="fade-down"

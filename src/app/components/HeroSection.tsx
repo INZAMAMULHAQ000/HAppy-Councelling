@@ -5,7 +5,7 @@ import Icon from '@/components/ui/AppIcon';
 
 export default function HeroSection() {
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden">
+    <section className="relative min-h-screen w-full flex items-center overflow-hidden">
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <AppImage
@@ -22,7 +22,7 @@ export default function HeroSection() {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 max-w-6xl mx-auto px-6 pt-32 pb-40 w-full">
+      <div className="relative z-10 w-full px-6 md:px-12 lg:px-20 pt-32 pb-40">
         <div className="max-w-2xl">
           {/* Label */}
           <div
@@ -87,7 +87,7 @@ export default function HeroSection() {
 
       {/* Floating Reassurance Badges */}
       <div className="absolute bottom-10 left-6 right-6 md:left-12 md:right-auto z-20">
-        <div className="bg-white rounded-2xl shadow-xl p-5 md:p-6 flex flex-col sm:flex-row gap-5 md:gap-10 items-start sm:items-center max-w-2xl">
+        <div className="bg-white rounded-2xl shadow-xl p-5 md:p-6 flex flex-col sm:flex-row gap-5 md:gap-10 items-start sm:items-center w-full sm:w-auto max-w-2xl">
           <div
             data-aos="fade-up"
             data-aos-delay="400"

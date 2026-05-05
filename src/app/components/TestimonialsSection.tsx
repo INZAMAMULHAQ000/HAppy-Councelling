@@ -44,7 +44,7 @@ function StarRating({ count }: {count: number;}) {
 export default function TestimonialsSection() {
   return (
     <section className="py-24 bg-secondary">
-      <div className="max-w-6xl mx-auto px-6">
+      <div className="w-full px-6 md:px-12 lg:px-20">
         {/* Header */}
         <div className="max-w-xl mx-auto text-center mb-16">
           <p
