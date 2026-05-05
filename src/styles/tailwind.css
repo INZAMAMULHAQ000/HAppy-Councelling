@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #F7F5F0;
+  --foreground: #2C2C2C;
+  --primary: #7C9E8F;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EDE9E0;
+  --secondary-foreground: #4A4A4A;
+  --accent: #C4A882;
+  --accent-foreground: #2C2C2C;
+  --muted: #EDE9E0;
+  --muted-foreground: #7A7670;
+  --card: #FFFFFF;
+  --card-foreground: #2C2C2C;
+  --border: #DDD9D0;
+  --input: #EDE9E0;
+  --ring: #7C9E8F;
+  --radius: 1.5rem;
+  --font-sans: var(--font-plus-jakarta-sans), sans-serif;
+  --font-display: var(--font-fraunces), serif;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6, p {
+    margin: 0;
+  }
+
+  ::selection {
+    background-color: #C4A882;
+    color: #2C2C2C;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #F7F5F0;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #C4A882;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #7C9E8F;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: var(--font-display);
+  }
+.btn-primary  {
+    @apply inline-flex items-center justify-center px-8 py-4 text-sm font-semibold text-white bg-primary rounded-full transition-all duration-500 hover:bg-opacity-90 hover:shadow-lg hover:-translate-y-0.5;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-8 py-4 text-sm font-semibold text-primary border border-primary rounded-full transition-all duration-500 hover:bg-primary hover:text-white hover:-translate-y-0.5;
+  }
+
+  .section-label {
+    @apply text-xs font-semibold tracking-[0.2em] uppercase text-accent;
+  }
+.calm-card  {
+    @apply bg-card rounded-[2rem] border border-border shadow-sm transition-all duration-700 hover:shadow-lg hover:-translate-y-1;
+  }
+
+  .nav-link {
+    @apply text-sm font-medium text-muted-foreground hover:text-foreground transition-colors duration-300;
+  }
+}
+
+@layer utilities {
+  .text-primary { color: var(--primary); }
+  .text-accent { color: var(--accent); }
+  .text-muted-foreground { color: var(--muted-foreground); }
+  .text-foreground { color: var(--foreground); }
+  .text-secondary-foreground { color: var(--secondary-foreground); }
+  .text-card-foreground { color: var(--card-foreground); }
+
+  .bg-primary { background-color: var(--primary); }
+  .bg-accent { background-color: var(--accent); }
+  .bg-muted { background-color: var(--muted); }
+  .bg-secondary { background-color: var(--secondary); }
+  .bg-card { background-color: var(--card); }
+  .bg-background { background-color: var(--background); }
+
+  .border-primary { border-color: var(--primary); }
+  .border-accent { border-color: var(--accent); }
+  .border-border { border-color: var(--border); }
+
+  .shadow-primary\/10 { --tw-shadow-color: rgb(124 158 143 / 0.10); }
+  .shadow-primary\/20 { --tw-shadow-color: rgb(124 158 143 / 0.20); }
+
+  .bg-primary\/10 { background-color: rgb(124 158 143 / 0.10); }
+  .bg-primary\/20 { background-color: rgb(124 158 143 / 0.20); }
+  .bg-accent\/10 { background-color: rgb(196 168 130 / 0.10); }
+  .bg-accent\/20 { background-color: rgb(196 168 130 / 0.20); }
+  .bg-white\/10 { background-color: rgb(255 255 255 / 0.10); }
+  .bg-white\/20 { background-color: rgb(255 255 255 / 0.20); }
+  .bg-white\/80 { background-color: rgb(255 255 255 / 0.80); }
+  .bg-white\/90 { background-color: rgb(255 255 255 / 0.90); }
+  .bg-black\/40 { background-color: rgb(0 0 0 / 0.40); }
+  .bg-black\/50 { background-color: rgb(0 0 0 / 0.50); }
+
+  .border-white\/20 { border-color: rgb(255 255 255 / 0.20); }
+  .border-white\/30 { border-color: rgb(255 255 255 / 0.30); }
+  .border-primary\/20 { border-color: rgb(124 158 143 / 0.20); }
+  .border-primary\/30 { border-color: rgb(124 158 143 / 0.30); }
+  .border-accent\/30 { border-color: rgb(196 168 130 / 0.30); }
+
+  .hover\:bg-primary\/90:hover { background-color: rgb(124 158 143 / 0.90); }
+  .hover\:bg-primary:hover { background-color: var(--primary); }
+  .hover\:text-white:hover { color: #ffffff; }
+  .hover\:text-foreground:hover { color: var(--foreground); }
+  .hover\:text-primary:hover { color: var(--primary); }
+
+  .rounded-radius { border-radius: var(--radius); }
+}
